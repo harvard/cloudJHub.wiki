@@ -36,6 +36,7 @@ c. attache the routing table to the subnet : VPC -> Route Tables -> select "jupy
 <br />
 5. Route table for  "jupyter_worker_sub" subnet is needed if users instances need access to the internet.<br />
 <br />
+
 ### Create the required roles
 Roles are required by the :  <br />
 a. The machine that will launch the script to create the jupytehub mangers (If AWS Access/Secret keys is not used). This machine need to have permission to manage EC2 instances and roles.<br />
