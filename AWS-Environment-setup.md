@@ -1,17 +1,123 @@
-A VPC with at least two subnets are required. Here is a simple tutorial of how to setup a VPC with subnets.
+# Create and configure the VPC, Subnets, Internet Gateway and routing tables
+Create a VPC: 
+From AWS Console -> VPC -> Create VPC ->
+Name tag: jupyter_vpc
+CIDR block : 192.168.0.0/16
 
-1. From AWS got to VPC -> Create VPC, tag it jupyterhub  with CIDR 192.168.0.0/16
-2. Create and attach IGW  to the VPC.
-3. Create two subnets:
+ Create and attache IGW to the VPC: 
+From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Name tag: jupyter_igw
+VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc.
 
-    a. subnet for the clusters managers, tag it "jupyterhub_manager" with CIDR 192.168.0.0/24. This will hold the clusters managers instances.
+Create two subnets:
+subnet for the clusters managers, call it "jupyter_manager_sub", this subnet should be publicly accessible.
+From AWS Console -> VPC -> Create Subnet -> 
+Name tag : jupyter_manager_sub
+VPC: jupyter_vpc
+Availability Zone: us-east-1c
+CIDR block: 192.168.0.0/24
 
-    b. subnet for the clusters workers, tag it "jupyterhub_worker" with CIDR 192.168.128.0/17. This subnet will hold the users ipython notebook ec2 instances.  
+subnet for the clusters workers, call it "jupyter_worker_sub", this subnet need to be accessible from the managers subnet. 
+If the users instances need internet access then add an entry to the routing table of this subnet to the internet (IGW or NAT to Internet,  In SEAS we used the NAT).
+From AWS Console -> VPC -> Create Subnet -> 
+Name tag: jupyter_worker_sub
+VPC: jupyter_vpc
+Availability Zone: us-east-1d
+CIDR block: 192.168.128.0/17
 
-4. Create a routing table per a subnet: 
+Create routing table for  jupyter_sub_manager with entry to to jupyter_igw IGW.
+create the routing table: From AWS Console -> VPC -> Route Tables -> Create Route Table -> 
+Name tag: "jupyter_manager_rt"
+VPC: "jupyter_vpc"
+add the internet access entry :  VPC -> Route Tables -> select "jupyter_manager_rt" -> Routes tab -> Edit ->
+0.0.0.0/0 : "jupyter_igw"
+attache the routing table to the subnet : VPC -> Route Tables -> select "jupyter_manager_rt" -> Subnet Associations tab -> Edit -> select the "jupyter_manager_sub" subnet.
 
-   a. jupyterhub_manager subnet should be publicly accessible through the IGW.
+Route table for  "jupyter_worker_sub" subnet is needed if users instances need access to the internet.
+Create the required roles
+Roles are required by the :  
+The machine that will launch the script to create the jupytehub mangers (If AWS Access/Secret keys is not used). This machine need to have permission to manage EC2 instances and roles.
+The cluster managers to manage users ipython notebook instances. 
+One role with EC2 management permission and role assignment permission will be sufficient, lets call it "jupyter_role" 
+From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name : jupyter_role -> Policy Document : 
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "ec2:*",
+            "Effect": "Allow",
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": "cloudwatch:*",
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "iam:AddRoleToInstanceProfile",
+                "iam:CreateInstanceProfile",
+                "iam:ListInstanceProfiles",
+                "iam:ListInstanceProfilesForRole",
+                "iam:ListRoles",
+                "iam:RemoveRoleFromInstanceProfile",
+                "iam:GetInstanceProfile",
+                "iam:PassRole"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
 
-   b. jupyterhub_worker subnet locally accessible from the manager subnet. If users instances need to access the internet then a route to the IGW or a NAT instance should be added. 
+From IAM -> Roles -> Create New Role -> Role Name: jupyter_role ->  Amazon EC2 -> Attach Policy : jupyter_role
+Write Down the ARN profile " arn:aws:iam::181720344025:instance-profile/jupyter_role" as it will be needed later to launch the cluster.
+Create SSH Keys
+The ssh key will be used by the the machine that will launch the script to access and configure jupytehub manger(s). And also by the cluster managers to access the users ipython notebook instances. To create the key:
+AWS Console -> EC2 Dashbord -> Key Pairs -> Create Key Pair -> Key pair name: jupyter_key
+Save the private key "jupyter_key.pem" and send it to the machine that will run the launch script to create jupyterhub manager(s).
+Create the EC2 GW machine with role
+Create EC2 instance in the a public subnet with "jupyter_role" role. This instance will be used to create jupyterhub cluster.
+Assume the instance IP is : 54.224.174.155 
+Create the Cluster
+# Move the key to the GW machine (IP: 54.224.174.155)
+scp -i tmp-test-jupyterhub.pem jupyter_key.pem ec2-user@54.224.174.155:/tmp/
 
-5. Create a role with permission to create,start,stop and terminate instances. This role will used by the managers to manage the users notebook instances. 
+# login to the GW and be root
+ssh -i tmp-test-jupyterhub.pem ec2-user@54.224.174.155
+sudo su - 
+
+# move the key to a .ssh folder in root
+mv /tmp/jupyter_key.pem .ssh/
+chmod 600 .ssh/jupyter_key.pem 
+
+# update the machine
+yum update -y
+
+
+# Install git and clone the repository
+yum install git -y 
+git clone https://github.com/harvard/cloudJHub.git
+ 
+# cd to the repo folder and install the requirements packages
+cd cloudJHub/
+pip install -r launch_cluster/requirements.txt
+ 
+# Prepare the secure.py file. Note the key path and the role profile of "jupyter_runinstance" role we created above
+cat > launch_cluster/secure.py << EOF
+> AWS_ACCESS_KEY_ID = ""
+> AWS_SECRET_KEY = ""
+> KEY_NAME = "jupyter_key"
+> KEY_PATH = "/root/.ssh/%s.pem" % KEY_NAME
+> MANAGER_IAM_ROLE = "arn:aws:iam::072955634019:instance-profile/jupyter_role"
+> VPC_ID = "vpc-92df58f4"
+> EOF
+
+# Launch the cluster
+[root@ip-172-31-57-116 cloudJHub]# ./launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
+ 
+It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
+
+Login to the new cluster manager
+Go to your AWS environement where you deployed jupyterhub cluster and search for the IP of the manager, an EC2 instance with the tag "JUPYTER_HUB_1c_cloudjhub-test_Jan182017_1235_MANAGER"SEAS 
+Open the URL http://54.89.221.231 in your browser
+login with adminuser and empty password
