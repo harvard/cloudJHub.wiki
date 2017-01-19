@@ -72,20 +72,21 @@ From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name :
 	    ]
 	}
 
-
-From IAM -> Roles -> Create New Role -> Role Name: jupyter_role ->  Amazon EC2 -> Attach Policy : jupyter_role
-Write Down the ARN profile " arn:aws:iam::181720344025:instance-profile/jupyter_role" as it will be needed later to launch the cluster.
-
+<br />
+From IAM -> Roles -> Create New Role -> Role Name: jupyter_role ->  Amazon EC2 -> Attach Policy : jupyter_role <br />
+Write Down the ARN profile " arn:aws:iam::181720344025:instance-profile/jupyter_role" as it will be needed later to launch the cluster.<br />
+<br />
 ### Create SSH Keys
-The ssh key will be used by the the machine that will launch the script to access and configure jupytehub manger(s). And also by the cluster managers to access the users ipython notebook instances. To create the key:
+The ssh key will be used by the the machine that will launch the script to access and configure jupytehub manger(s). And also by the cluster managers to access the users ipython notebook instances. To create the key:<br />
 AWS Console -> EC2 Dashbord -> Key Pairs -> Create Key Pair -> Key pair name: jupyter_key
-Save the private key "jupyter_key.pem" and send it to the machine that will run the launch script to create jupyterhub manager(s).
-Create the EC2 GW machine with role
-Create EC2 instance in the a public subnet with "jupyter_role" role. This instance will be used to create jupyterhub cluster.
-Assume the instance IP is : 54.224.174.155 
+Save the private key "jupyter_key.pem" and send it to the machine that will run the launch script to create jupyterhub manager(s).<br />
+
+### Create the EC2 GW machine with role
+Create EC2 instance in the a public subnet with "jupyter_role" role. This instance will be used to create jupyterhub cluster.<br />
+Assume the instance IP is : 54.224.174.155 <br />
 
 
-Create the Cluster
+### Create the Cluster
 	# Move the key to the GW machine (IP: 54.224.174.155)
 	scp -i tmp-test-jupyterhub.pem jupyter_key.pem ec2-user@54.224.174.155:/tmp/
 
