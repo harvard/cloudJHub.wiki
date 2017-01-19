@@ -44,33 +44,33 @@ b. The cluster managers to manage users ipython notebook instances. <br />
 One role with EC2 management permission and role assignment permission will be sufficient, lets call it "jupyter_role" <br />
 From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name : jupyter_role -> Policy Document: <br />
 	{
-	    "Version": "2012-10-17",
-	    "Statement": [
-	        {
-	            "Action": "ec2:*",
-	            "Effect": "Allow",
-	            "Resource": "*"
-	        },
-	        {
-	            "Effect": "Allow",
-	            "Action": "cloudwatch:*",
-	            "Resource": "*"
-	        },
-	        {
-	            "Effect": "Allow",
-	            "Action": [
-	                "iam:AddRoleToInstanceProfile",
-	                "iam:CreateInstanceProfile",
-	                "iam:ListInstanceProfiles",
-	                "iam:ListInstanceProfilesForRole",
-	                "iam:ListRoles",
-	                "iam:RemoveRoleFromInstanceProfile",
-	                "iam:GetInstanceProfile",
-	                "iam:PassRole"
-	            ],
-	            "Resource": "*"
-	        }
-	    ]
+	"Version":"2012-10-17",
+	"Statement":[
+	{
+	"Action":"ec2:*",
+	"Effect":"Allow",
+	"Resource":"*"
+	},
+	{
+	"Effect":"Allow",
+	"Action":"cloudwatch:*",
+	"Resource":"*"
+	},
+	{
+	"Effect":"Allow",
+	"Action":[
+	"iam:AddRoleToInstanceProfile",
+	"iam:CreateInstanceProfile",
+	"iam:ListInstanceProfiles",
+	"iam:ListInstanceProfilesForRole",
+	"iam:ListRoles",
+	"iam:RemoveRoleFromInstanceProfile",
+	"iam:GetInstanceProfile",
+	"iam:PassRole"
+	],
+	"Resource":"*"
+	}
+	]
 	}
 
 <br />
