@@ -1,4 +1,4 @@
-# Create and configure the VPC, Subnets, Internet Gateway and routing tables
+### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 Create a VPC: 
 From AWS Console -> VPC -> Create VPC ->
 Name tag: jupyter_vpc
@@ -33,7 +33,8 @@ add the internet access entry :  VPC -> Route Tables -> select "jupyter_manager_
 attache the routing table to the subnet : VPC -> Route Tables -> select "jupyter_manager_rt" -> Subnet Associations tab -> Edit -> select the "jupyter_manager_sub" subnet.
 
 Route table for  "jupyter_worker_sub" subnet is needed if users instances need access to the internet.
-Create the required roles
+
+### Create the required roles
 Roles are required by the :  
 The machine that will launch the script to create the jupytehub mangers (If AWS Access/Secret keys is not used). This machine need to have permission to manage EC2 instances and roles.
 The cluster managers to manage users ipython notebook instances. 
@@ -71,7 +72,8 @@ From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name :
 
 From IAM -> Roles -> Create New Role -> Role Name: jupyter_role ->  Amazon EC2 -> Attach Policy : jupyter_role
 Write Down the ARN profile " arn:aws:iam::181720344025:instance-profile/jupyter_role" as it will be needed later to launch the cluster.
-Create SSH Keys
+
+### Create SSH Keys
 The ssh key will be used by the the machine that will launch the script to access and configure jupytehub manger(s). And also by the cluster managers to access the users ipython notebook instances. To create the key:
 AWS Console -> EC2 Dashbord -> Key Pairs -> Create Key Pair -> Key pair name: jupyter_key
 Save the private key "jupyter_key.pem" and send it to the machine that will run the launch script to create jupyterhub manager(s).
@@ -112,7 +114,7 @@ cat > launch_cluster/secure.py << EOF
 > VPC_ID = "vpc-92df58f4"
 > EOF
 
-# Launch the cluster
+### Launch the cluster
 [root@ip-172-31-57-116 cloudJHub]# ./launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
  
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
