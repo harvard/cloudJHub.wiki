@@ -2,9 +2,9 @@
 ***
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
-1. Create a VPC: --
--- From AWS Console -> VPC -> Create VPC ->
-
+1. Create a VPC:
+From AWS Console -> VPC -> Create VPC ->
+--
 Name tag: jupyter_vpc
 
 CIDR block : 192.168.0.0/16
