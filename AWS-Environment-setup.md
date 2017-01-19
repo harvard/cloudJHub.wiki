@@ -89,30 +89,30 @@ Assume the instance IP is : 54.224.174.155
 
 
 Create the Cluster
-	\# Move the key to the GW machine (IP: 54.224.174.155)
+	# Move the key to the GW machine (IP: 54.224.174.155)
 	scp -i tmp-test-jupyterhub.pem jupyter_key.pem ec2-user@54.224.174.155:/tmp/
 
-	\# login to the GW and be root
+	# login to the GW and be root
 	ssh -i tmp-test-jupyterhub.pem ec2-user@54.224.174.155
 	sudo su - 
 
-	\# move the key to a .ssh folder in root
+	# move the key to a .ssh folder in root
 	mv /tmp/jupyter_key.pem .ssh/
 	chmod 600 .ssh/jupyter_key.pem 
 
-	\# update the machine
+	# update the machine
 	yum update -y
 
 
-	\# Install git and clone the repository
+	# Install git and clone the repository
 	yum install git -y 
 	git clone https://github.com/harvard/cloudJHub.git
  
-	\# cd to the repo folder and install the requirements packages
+	# cd to the repo folder and install the requirements packages
 	cd cloudJHub/
 	pip install -r launch_cluster/requirements.txt
  
-	\# Prepare the secure.py file. Note the key path and the role profile of "jupyter_runinstance" role we created above
+	# Prepare the secure.py file. Note the key path and the role profile of "jupyter_runinstance" role we created above
 	cat > launch_cluster/secure.py << EOF
 	> AWS_ACCESS_KEY_ID = ""
 	> AWS_SECRET_KEY = ""
@@ -122,7 +122,7 @@ Create the Cluster
 	> VPC_ID = "vpc-92df58f4"
 	> EOF
 
-	\# Launch the cluster
+	# Launch the cluster
 	[root@ip-172-31-57-116 cloudJHub]# ./launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
  
 
