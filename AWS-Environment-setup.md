@@ -8,8 +8,8 @@ Name tag: jupyter_vpc <br />
 CIDR block : 192.168.0.0/16 <br />
 <br />
 2. Create and attache IGW to the VPC: <br />
-From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Name tag: jupyter_igw <br />
-VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc. <br />
+a. From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Name tag: jupyter_igw <br />
+b. VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc. <br />
 <br />
 3. Create two subnets:<br />
 a subnet for the clusters managers, call it "jupyter_manager_sub", this subnet should be publicly accessible. <br />
