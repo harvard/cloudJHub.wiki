@@ -1,3 +1,5 @@
+
+***
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
 Create a VPC:
@@ -104,11 +106,11 @@ yum update -y
 yum install git -y 
 git clone https://github.com/harvard/cloudJHub.git
  
-# cd to the repo folder and install the requirements packages
+\# cd to the repo folder and install the requirements packages
 cd cloudJHub/
 pip install -r launch_cluster/requirements.txt
  
-# Prepare the secure.py file. Note the key path and the role profile of "jupyter_runinstance" role we created above
+\# Prepare the secure.py file. Note the key path and the role profile of "jupyter_runinstance" role we created above
 cat > launch_cluster/secure.py << EOF
 > AWS_ACCESS_KEY_ID = ""
 > AWS_SECRET_KEY = ""
