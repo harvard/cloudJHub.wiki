@@ -128,7 +128,7 @@ Assume the instance IP is : 54.224.174.155 <br />
 	> EOF
 
 	# Launch the cluster
-	launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
+	launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 ami-5dbe974a subnet-fd9bb4b4 subnet-54502979 
  
 
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
