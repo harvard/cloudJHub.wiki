@@ -39,8 +39,8 @@ c. attache the routing table to the subnet : VPC -> Route Tables -> select "jupy
 
 ### Create the required roles
 Roles are required by the :  <br />
-a. The machine that will launch the script to create the jupytehub mangers (If AWS Access/Secret keys is not used). This machine need to have permission to manage EC2 instances and roles.<br />
-b. The cluster managers to manage users ipython notebook instances. <br />
+1. The machine that will launch the script to create the jupytehub mangers (If AWS Access/Secret keys is not used). This machine need to have permission to manage EC2 instances and roles.<br />
+2. The cluster managers to manage users ipython notebook instances. <br />
 One role with EC2 management permission and role assignment permission will be sufficient, lets call it "jupyter_role" <br />
 From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name : jupyter_role -> Policy Document: <br />
 <br />
@@ -128,7 +128,7 @@ Assume the instance IP is : 54.224.174.155 <br />
 	> EOF
 
 	# Launch the cluster
-	[root@ip-172-31-57-116 cloudJHub]# ./launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
+	launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
  
 
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
