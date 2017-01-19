@@ -7,18 +7,18 @@ From AWS Console -> VPC -> Create VPC -> <br />
 Name tag: jupyter_vpc <br />
 CIDR block : 192.168.0.0/16 <br />
 <br />
-2. Create and attache IGW to the VPC: 
-From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Name tag: jupyter_igw
-VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc.
-
-Create two subnets:
-subnet for the clusters managers, call it "jupyter_manager_sub", this subnet should be publicly accessible.
-From AWS Console -> VPC -> Create Subnet -> 
-Name tag : jupyter_manager_sub
-VPC: jupyter_vpc
-Availability Zone: us-east-1c
-CIDR block: 192.168.0.0/24
-
+2. Create and attache IGW to the VPC: <br />
+From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Name tag: jupyter_igw <br />
+VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc. <br />
+<br />
+3. Create two subnets:<br />
+3.a subnet for the clusters managers, call it "jupyter_manager_sub", this subnet should be publicly accessible. <br />
+From AWS Console -> VPC -> Create Subnet -> <br /> 
+Name tag : jupyter_manager_sub <br />
+VPC: jupyter_vpc <br />
+Availability Zone: us-east-1c <br />
+CIDR block: 192.168.0.0/24 <br />
+<br />
 subnet for the clusters workers, call it "jupyter_worker_sub", this subnet need to be accessible from the managers subnet. 
 If the users instances need internet access then add an entry to the routing table of this subnet to the internet (IGW or NAT to Internet,  In SEAS we used the NAT).
 From AWS Console -> VPC -> Create Subnet -> 
