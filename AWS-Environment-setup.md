@@ -46,35 +46,36 @@ The machine that will launch the script to create the jupytehub mangers (If AWS 
 The cluster managers to manage users ipython notebook instances. 
 One role with EC2 management permission and role assignment permission will be sufficient, lets call it "jupyter_role" 
 From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name : jupyter_role -> Policy Document : 
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Action": "ec2:*",
-            "Effect": "Allow",
-            "Resource": "*"
-        },
-        {
-            "Effect": "Allow",
-            "Action": "cloudwatch:*",
-            "Resource": "*"
-        },
-        {
-            "Effect": "Allow",
-            "Action": [
-                "iam:AddRoleToInstanceProfile",
-                "iam:CreateInstanceProfile",
-                "iam:ListInstanceProfiles",
-                "iam:ListInstanceProfilesForRole",
-                "iam:ListRoles",
-                "iam:RemoveRoleFromInstanceProfile",
-                "iam:GetInstanceProfile",
-                "iam:PassRole"
-            ],
-            "Resource": "*"
-        }
-    ]
-}
+	{
+	    "Version": "2012-10-17",
+	    "Statement": [
+	        {
+	            "Action": "ec2:*",
+	            "Effect": "Allow",
+	            "Resource": "*"
+	        },
+	        {
+	            "Effect": "Allow",
+	            "Action": "cloudwatch:*",
+	            "Resource": "*"
+	        },
+	        {
+	            "Effect": "Allow",
+	            "Action": [
+	                "iam:AddRoleToInstanceProfile",
+	                "iam:CreateInstanceProfile",
+	                "iam:ListInstanceProfiles",
+	                "iam:ListInstanceProfilesForRole",
+	                "iam:ListRoles",
+	                "iam:RemoveRoleFromInstanceProfile",
+	                "iam:GetInstanceProfile",
+	                "iam:PassRole"
+	            ],
+	            "Resource": "*"
+	        }
+	    ]
+	}
+
 
 From IAM -> Roles -> Create New Role -> Role Name: jupyter_role ->  Amazon EC2 -> Attach Policy : jupyter_role
 Write Down the ARN profile " arn:aws:iam::181720344025:instance-profile/jupyter_role" as it will be needed later to launch the cluster.
