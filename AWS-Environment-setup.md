@@ -3,13 +3,11 @@
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
 1. Create a VPC:<br />
-From AWS Console -> VPC -> Create VPC ->
---
-Name tag: jupyter_vpc
-
-CIDR block : 192.168.0.0/16
-
- Create and attache IGW to the VPC: 
+From AWS Console -> VPC -> Create VPC -> <br />
+Name tag: jupyter_vpc <br />
+CIDR block : 192.168.0.0/16 <br />
+<br />
+2. Create and attache IGW to the VPC: 
 From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Name tag: jupyter_igw
 VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc.
 
