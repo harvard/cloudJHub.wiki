@@ -12,7 +12,7 @@ a. From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Na
 b. VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc. <br />
 <br />
 3. Create two subnets:<br />
-a subnet for the clusters managers, call it "jupyter_manager_sub", this subnet should be publicly accessible. <br />
+a. subnet for the clusters managers, call it "jupyter_manager_sub", this subnet should be publicly accessible. <br />
 From AWS Console -> VPC -> Create Subnet -> <br /> 
 Name tag : jupyter_manager_sub <br />
 VPC: jupyter_vpc <br />
