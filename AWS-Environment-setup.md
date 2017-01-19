@@ -46,6 +46,7 @@ The machine that will launch the script to create the jupytehub mangers (If AWS 
 The cluster managers to manage users ipython notebook instances. 
 One role with EC2 management permission and role assignment permission will be sufficient, lets call it "jupyter_role" 
 From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name : jupyter_role -> Policy Document : 
+
 	{
 	    "Version": "2012-10-17",
 	    "Statement": [
