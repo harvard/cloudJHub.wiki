@@ -86,43 +86,46 @@ Save the private key "jupyter_key.pem" and send it to the machine that will run 
 Create the EC2 GW machine with role
 Create EC2 instance in the a public subnet with "jupyter_role" role. This instance will be used to create jupyterhub cluster.
 Assume the instance IP is : 54.224.174.155 
+
+
 Create the Cluster
-# Move the key to the GW machine (IP: 54.224.174.155)
-scp -i tmp-test-jupyterhub.pem jupyter_key.pem ec2-user@54.224.174.155:/tmp/
+	\# Move the key to the GW machine (IP: 54.224.174.155)
+	scp -i tmp-test-jupyterhub.pem jupyter_key.pem ec2-user@54.224.174.155:/tmp/
 
-# login to the GW and be root
-ssh -i tmp-test-jupyterhub.pem ec2-user@54.224.174.155
-sudo su - 
+	\# login to the GW and be root
+	ssh -i tmp-test-jupyterhub.pem ec2-user@54.224.174.155
+	sudo su - 
 
-# move the key to a .ssh folder in root
-mv /tmp/jupyter_key.pem .ssh/
-chmod 600 .ssh/jupyter_key.pem 
+	\# move the key to a .ssh folder in root
+	mv /tmp/jupyter_key.pem .ssh/
+	chmod 600 .ssh/jupyter_key.pem 
 
-# update the machine
-yum update -y
+	\# update the machine
+	yum update -y
 
 
-# Install git and clone the repository
-yum install git -y 
-git clone https://github.com/harvard/cloudJHub.git
+	\# Install git and clone the repository
+	yum install git -y 
+	git clone https://github.com/harvard/cloudJHub.git
  
-\# cd to the repo folder and install the requirements packages
-cd cloudJHub/
-pip install -r launch_cluster/requirements.txt
+	\# cd to the repo folder and install the requirements packages
+	cd cloudJHub/
+	pip install -r launch_cluster/requirements.txt
  
-\# Prepare the secure.py file. Note the key path and the role profile of "jupyter_runinstance" role we created above
-cat > launch_cluster/secure.py << EOF
-> AWS_ACCESS_KEY_ID = ""
-> AWS_SECRET_KEY = ""
-> KEY_NAME = "jupyter_key"
-> KEY_PATH = "/root/.ssh/%s.pem" % KEY_NAME
-> MANAGER_IAM_ROLE = "arn:aws:iam::072955634019:instance-profile/jupyter_role"
-> VPC_ID = "vpc-92df58f4"
-> EOF
+	\# Prepare the secure.py file. Note the key path and the role profile of "jupyter_runinstance" role we created above
+	cat > launch_cluster/secure.py << EOF
+	> AWS_ACCESS_KEY_ID = ""
+	> AWS_SECRET_KEY = ""
+	> KEY_NAME = "jupyter_key"
+	> KEY_PATH = "/root/.ssh/%s.pem" % KEY_NAME
+	> MANAGER_IAM_ROLE = "arn:aws:iam::072955634019:instance-profile/jupyter_role"
+	> VPC_ID = "vpc-92df58f4"
+	> EOF
 
-### Launch the cluster
-[root@ip-172-31-57-116 cloudJHub]# ./launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
+	\# Launch the cluster
+	[root@ip-172-31-57-116 cloudJHub]# ./launch_cluster/launch.py --ignore_permissions true cloudjhub-test_Jan182017_1235 
  
+
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
 
 Login to the new cluster manager
