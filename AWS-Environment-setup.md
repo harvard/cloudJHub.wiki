@@ -1,5 +1,11 @@
 
 ***
+
+Requirements
+1. a VPC with two subnets, at least one of them have Internet access.
+2. a role with permission to manage EC2 instances and roles.
+3. a Public/private key.
+
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
 1. Create a VPC:<br />
