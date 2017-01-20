@@ -6,6 +6,18 @@
 2. a role with permission to manage EC2 instances and roles.
 3. a Public/private key.
 
+
+A complete example below of how to setup AWS. In this example we used the following resources tags 
+1. VPC : jupyter_vpc
+2. Manager subnet  : jupyter_manager_sub
+3. Worker subnet  : jupyter_worker_sub
+4. Internet Gateway : jupyter_igw
+5. Role: jupyter_role
+6. Key: jupyter_key
+
+You don't need to follow our resource tag convention, you can use your own tag convention. 
+
+
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
 1. Create a VPC:<br />
