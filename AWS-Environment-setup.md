@@ -6,7 +6,8 @@
 2. a role with permission to manage EC2 instances and roles.
 3. a public/private key.
 
-A complete example below of how to setup AWS. In this example we used the following resources tags:  <br />
+
+Below is a full example to setup aws environment, and for illustration all resources are tagged with the following tag convention : jupyter_{RESOURCENAME} <br />
 
 1. VPC : jupyter_vpc <br />
 2. Manager subnet  : jupyter_manager_sub <br />
