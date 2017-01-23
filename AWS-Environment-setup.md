@@ -14,6 +14,10 @@ You don't need to follow our resource tag convention since it used for illustrat
 
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
+Use this [CloudFormation template](https://raw.githubusercontent.com/harvard/cloudJHub/master/Documentation/public_and_private_sub_template.json) to create a public and private subnets with no NAT. 
+
+or
+
 From AWS Console -> VPC -> VPC Dashboard -> Start VPC Wizard
 
 * IP CIDR block:* 192.168.0.0/16
