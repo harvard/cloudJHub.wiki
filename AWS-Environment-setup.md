@@ -8,9 +8,6 @@
 
 A complete example below of how to setup AWS. In this example we used the following resources tags:  <br />
 
-1. VPC: jupyter_vpc
-2. f
-
 1. VPC : jupyter_vpc <br />
 2. Manager subnet  : jupyter_manager_sub <br />
 3. Worker subnet  : jupyter_worker_sub <br />
