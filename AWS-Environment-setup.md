@@ -6,57 +6,28 @@
 2. a role with permission to manage EC2 instances and roles.
 3. a public/private key.
 
-
-Below is a full example to setup aws environment, and for illustration all resources are tagged with the following tag convention : jupyter_{RESOURCENAME} <br />
-
-1. VPC : jupyter_vpc <br />
-2. Manager subnet  : jupyter_manager_sub <br />
-3. Worker subnet  : jupyter_worker_sub <br />
-4. Internet Gateway : jupyter_igw <br />
-5. Role: jupyter_role <br />
-6. Key: jupyter_key <br />
- <br />
-
-You don't need to follow our resource tag convention, you can use your own tag convention.  <br />
-
-
+Below is a full example to setup AWS environment. For illustration,  all resources are tagged using the following convention : <br />
+tag Key : Name <br />
+tag Value : jupyter_{RESOURCENAME} <br />
+<br />
+You don't need to follow our resource tag convention since it used for illustration.
 
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
-1. Create a VPC:<br />
-From AWS Console -> VPC -> Create VPC -> <br />
-Name tag: jupyter_vpc <br />
-CIDR block : 192.168.0.0/16 <br />
-<br />
-2. Create and attache IGW to the VPC: <br />
-a. From AWS Console -> VPC -> Internet Gateways -> Create Internet Gateway -> Name tag: jupyter_igw <br />
-b. VPC -> Internet Gateways -> Select jupyter_igw -> Attach to  VPC -> select jupyter_vpc. <br />
-<br />
-3. Create two subnets:<br />
-a. subnet for the clusters managers, call it "jupyter_manager_sub", this subnet should be publicly accessible. <br />
-From AWS Console -> VPC -> Create Subnet -> <br /> 
-Name tag : jupyter_manager_sub <br />
-VPC: jupyter_vpc <br />
-Availability Zone: us-east-1c <br />
-CIDR block: 192.168.0.0/24 <br />
-<br />
-b. subnet for the clusters workers, call it "jupyter_worker_sub", this subnet need to be accessible from the managers subnet. <br /> If the users instances need internet access then add an entry to the routing table of this subnet to the internet (IGW or NAT to Internet,  In SEAS we used the NAT). <br />
-From AWS Console -> VPC -> Create Subnet ->  <br />
-Name tag: jupyter_worker_sub <br />
-VPC: jupyter_vpc <br />
-Availability Zone: us-east-1d <br />
-CIDR block: 192.168.128.0/17 <br />
-<br />
-4. Create routing table for  jupyter_sub_manager with entry to to jupyter_igw IGW.<br />
-a. From AWS Console -> VPC -> Route Tables -> Create Route Table -> <br />
-Name tag: "jupyter_manager_rt" <br />
-VPC: "jupyter_vpc" <br />
-b. add the internet access entry :  VPC -> Route Tables -> select "jupyter_manager_rt" -> Routes tab -> Edit -> <br />
-0.0.0.0/0 : "jupyter_igw"<br />
-c. attache the routing table to the subnet : VPC -> Route Tables -> select "jupyter_manager_rt" -> Subnet Associations tab -> Edit -> select the "jupyter_manager_sub" subnet. <br />
-<br />
-5. Route table for  "jupyter_worker_sub" subnet is needed if users instances need access to the internet.<br />
-<br />
+From AWS Console -> VPC -> VPC Dashboard -> Start VPC Wizard
+
+* IP CIDR block:* 192.168.0.0/16
+* VPC name:jupyter_vpc
+* Public subnet:* 192.168.0.0/24
+* Availability Zone:* us-east-1c
+* Public subnet name: jupyter_manager_sub
+* Private subnet:* 192.168.128.0/17
+* Availability Zone:* us-east-1d
+* Private subnet name: jupyter_worker_sub
+* Elastic IP Allocation ID:* eipalloc-b...
+* Enable DNS hostnames:* : yes
+* Hardware tenancy:* : Default
+
 
 ### Create the required roles
 Roles are required by the :  <br />
