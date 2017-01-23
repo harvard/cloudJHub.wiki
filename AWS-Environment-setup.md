@@ -14,7 +14,9 @@ A complete example below of how to setup AWS. In this example we used the follow
 4. Internet Gateway : jupyter_igw <br />
 5. Role: jupyter_role <br />
 6. Key: jupyter_key <br />
+
  <br />
+
 You don't need to follow our resource tag convention, you can use your own tag convention.  <br />
 
 
