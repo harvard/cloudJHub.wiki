@@ -4,7 +4,7 @@
 ### Requirements
 1. a VPC with two subnets, at least one of them have Internet access.
 2. a role with permission to manage EC2 instances and roles.
-3. a Public/private key.
+3. a public/private key.
 
 A complete example below of how to setup AWS. In this example we used the following resources tags:  <br />
 1. VPC : jupyter_vpc <br />
