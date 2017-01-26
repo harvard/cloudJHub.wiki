@@ -10,7 +10,7 @@ Below is a full example of how to setup the AWS environment. For illustration,  
 tag Key : Name <br />
 tag Value : jupyter_{RESOURCENAME} <br />
 <br />
-You don't need to follow our resource tag convention since it used for illustration only.
+You don't need to follow our resource tag convention since it is for illustration only.
 
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
