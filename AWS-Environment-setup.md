@@ -17,7 +17,8 @@ You don't need to follow our resource tag convention since it used for illustrat
 You can use the command line, the console or cloudFormation template, will illustrate the last two.
 
 **CloudFormation**:
-Use this [CloudFormation template](https://github.com/harvard/cloudJHub/blob/master/Documentation/public_private_subnets.json) to create a public and private subnets with no NAT. 
+Use this basic [CloudFormation template](https://github.com/harvard/cloudJHub/blob/master/Documentation/public_private_subnets.json) to create a public and private subnets. <br />
+Note that this is a basic template, it does not tag the resources and do not create a NAT to the private subnet, so users instances will not have internet access . 
 
 
 **Console**:
