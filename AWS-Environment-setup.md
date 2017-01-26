@@ -14,10 +14,13 @@ You don't need to follow our resource tag convention since it used for illustrat
 
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
+You can use the command line, the console or cloudFormation template, will illustrate the last two.
+
+**CloudFormation**:
 Use this [CloudFormation template](https://github.com/harvard/cloudJHub/blob/master/Documentation/public_private_subnets.json) to create a public and private subnets with no NAT. 
 
-or
 
+**Console**:
 From AWS Console -> VPC -> VPC Dashboard -> Start VPC Wizard
 
 * IP CIDR block:* 192.168.0.0/16
@@ -85,8 +88,8 @@ AWS Console -> EC2 Dashbord -> Key Pairs -> Create Key Pair -> Key pair name: ju
 Save the private key "jupyter_key.pem" and send it to the machine that will run the launch script to create jupyterhub manager(s).<br />
 
 ### Create the EC2 GW machine with role
-Create EC2 instance in the a public subnet with "jupyter_role" role. This instance will be used to create jupyterhub cluster.<br />
-Assume the instance IP is : 54.224.174.155 <br />
+This instance will be used to create jupyterhub cluster. Therefore it should have the required permission to create resources. It is not needed if access/secret keys are used (it is highly recomended by AWS to use roles over access/secret keys). If needed, create this instance in the a public subnet with "jupyter_role" role. <br />
+Let assume the instance IP is : 54.224.174.155 <br />
 
 
 ### Create the Cluster
