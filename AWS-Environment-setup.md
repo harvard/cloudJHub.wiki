@@ -102,7 +102,7 @@ Save the private key as "jupyter_key.pem" and transfer it to the machine that wi
 This instance will be used to create the jupyterhub cluster. It should have a role to grant the required permissions to create resources - the role is not needed if access/secret keys are used (it is highly recommended by AWS to use roles over access/secret keys). Create this instance in the a public subnet with "jupyter_role" role. <br />
 
 ### Assumptions
-1. EC2 GW instance with jupyter_role and a public IP 54.224.174.155 will be used to create jupyterhub cluster. <br />
+1. EC2 GW instance with jupyter_role and a public IP 54.111.111.111 will be used to create jupyterhub cluster. <br />
 2. vpc id = vpc-12345678 
 3. private subnet id = subnet-12345678 
 4. public subnet id = subnet-01010101 
@@ -111,11 +111,11 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 
 
 ### Create the Cluster
-	# Move the key to the GW machine (IP: 54.224.174.155)
-	scp jupyter_key.pem ec2-user@54.224.174.155:/tmp/
+	# Move the key to the GW machine (IP: 54.111.111.111)
+	scp jupyter_key.pem ec2-user@54.111.111.111:/tmp/
 
 	# login to the GW and become root
-	ssh ec2-user@54.224.174.155
+	ssh ec2-user@54.111.111.111
 	sudo su - 
 
 	# move the key to a .ssh folder in root
@@ -155,5 +155,5 @@ It might take between 10 to 20 minutes for the code to finish and the cluster to
 
  
 Login to cloudjhub-test manager
-Go to your AWS environment where you deployed the jupyterhub cluster and search for the IP of the manager, an EC2 instance with the tag "JUPYTER_HUB_1c_cloudjhub-test_MANAGER" , get the public IP , say 54.89.221.231, then open the URL http://54.89.221.231 in a browser. The default authentication  is anonymous so login with adminuser and empty password.
+Go to your AWS environment where you deployed the jupyterhub cluster and search for the IP of the manager, an EC2 instance with the tag "JUPYTER_HUB_1c_cloudjhub-test_MANAGER" , get the public IP , say 54.222.222.222, then open the URL http://54.222.222.222 in a browser. The default authentication  is anonymous so login with adminuser and empty password.
 
