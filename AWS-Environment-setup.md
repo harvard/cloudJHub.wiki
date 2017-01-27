@@ -93,7 +93,7 @@ From IAM -> Policies -> Create Policy -> Create Your Own Policy -> Policy Name :
 <br />
 2. Create the role and attache the above policy <br />
 From IAM -> Roles -> Create New Role -> Role Name: jupyter_role ->  Amazon EC2 -> Attach Policy : jupyter_role_policy <br />
-Write Down the ARN profile " arn:aws:iam::123456789012:instance-profile/jupyter_role" as it will be needed later to launch the cluster.<br />
+Write Down the ARN profile, for example if your account number 123123123123 then the profile arn would be "arn:aws:iam::123123123123:instance-profile/jupyter_role", as it will be needed later to launch the cluster.<br />
 <br />
 
 ### Create SSH Keys
@@ -111,7 +111,8 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 4. public subnet id = subnet-01010101 
 5. AMI id = ami-12345678
 6. jupyter_key path = ~/Downloads/jupyter_key.pem
-
+7. account number = 123123123123
+8. Role profile ARN = arn:aws:iam::123123123123:instance-profile/jupyter_role
 
 ### Create the Cluster
 	# Copy the key to the GW machine (IP: 54.111.111.111)
@@ -123,15 +124,15 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 	# update the machine
 	yum update -y 
 
-	# Install git and python pip 
-	yum install git python-pip -y 
+	# Install the required packages  
+	yum install git python-pip gcc python-devel openssl-devel -y 
 	pip install --upgrade pip
 
-	# clone the repository
+	# clone the repository and cd to it 
 	git clone https://github.com/harvard/cloudJHub.git
-
-	# cd to the repository folder and install the requirements packages
 	cd cloudJHub/
+
+	# install the requirements packages
 	pip install -r launch_cluster/requirements.txt
  
 	# Prepare the secure.py file. Note the ssh key path and the role profile of "jupyter_role" role we created above
@@ -140,14 +141,14 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 	AWS_SECRET_KEY = ""
 	KEY_NAME = "jupyter_key"
 	KEY_PATH = "/root/.ssh/%s.pem" % KEY_NAME
-	MANAGER_IAM_ROLE = "arn:aws:iam::123456789012:instance-profile/jupyter_role"
+	MANAGER_IAM_ROLE = "arn:aws:iam::123123123123:instance-profile/jupyter_role"
 	VPC_ID = "vpc-12345678"
 	EOF
 
 	# Launch the cluster, for help using the launch script, use :
 	# ./launch_cluster/launch.py --help
 	# for this example we will use 
-	# ./launch_cluster/launch.py --ignore_permissions  [--base_ami BASE_AMI] cluster_name private_subnet_id public_subnet_id
+	# ./launch_cluster/launch.py --ignore_permissions  [--base_ami BASE_AMI] cluster_name base-ami private_subnet_id public_subnet_id
 
 	./launch_cluster/launch.py --ignore_permissions true cloudjhub-test --base_ami ami-12345678 subnet-12345678 subnet-01010101 
  
