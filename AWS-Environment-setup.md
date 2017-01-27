@@ -148,14 +148,14 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 	# Launch the cluster, for help using the launch script, use :
 	# ./launch_cluster/launch.py --help
 	# for this example we will use 
-	# ./launch_cluster/launch.py --ignore_permissions  [--base_ami BASE_AMI] cluster_name base-ami private_subnet_id public_subnet_id
-
-	./launch_cluster/launch.py --ignore_permissions true cloudjhub-test --base_ami ami-12345678 subnet-12345678 subnet-01010101 
+	# ./launch_cluster/launch.py --ignore_permissions true CLUSTER-NAME BASE-AMI PRIVATE-SUBNET-ID PUBLIC-SUBNET-ID
+	./launch_cluster/launch.py --ignore_permissions true cloudjhub-test ami-12345678 subnet-12345678 subnet-01010101 
  
 
-It might take between 10 to 20 minutes for the code to finish and the cluster to be ready. Most of the launch time spend on creating AMI to be used for the users instances. If you have a ready instance you can use then use the option "--custom_worker_ami AMI-ID".
+It might take between 10 to 20 minutes for the code to finish and the cluster to be ready. Most of the launch time spend on creating AMI to be used for the users instances. If you have a ready instance to be used by the manager to launch users notebook instances, then use the option "--custom_worker_ami YOUR-READY-AMI" to reduce the time to create and setup the cluster substantially.
 
  
-Login to cloudjhub-test manager
-Go to your AWS environment where you deployed the jupyterhub cluster and search for the IP of the manager, an EC2 instance with name tag value of the form "JUPYTER_HUB_{manager zone}_{CLUSTER NAME}_MANAGER", in our case it should be "JUPYTER_HUB_1c_cloudjhub-test_MANAGER" , get the public IP , say 54.222.222.222, then open the URL http://54.222.222.222 in a browser. The default authentication  is anonymous so login with adminuser and empty password.
+**Login to cloudjhub-test manager:** <br />
+In your AWS environment - where you deployed the jupyterhub cluster - and search for the just created cluster manager. The manager instance will have a tag value of the form "JUPYTER_HUB_{manager zone}_{CLUSTER NAME}_MANAGER". In our case, it should be "JUPYTER_HUB_1c_cloudjhub-test_MANAGER". Get the public IP , say 54.222.222.222, and use any of your browser to open the url the URL http://54.222.222.222. <br />
+The default authentication  is anonymous, login with adminuser and empty password.
 
