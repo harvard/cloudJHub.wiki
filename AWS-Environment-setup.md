@@ -148,7 +148,7 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 	# for this example we will use 
 	# ./launch_cluster/launch.py --ignore_permissions  [--base_ami BASE_AMI] cluster_name private_subnet_id public_subnet_id
 
-	./launch_cluster/launch.py --ignore_permissions true cloudjhub-test --base_ami ami-12345678 subnet-12345678 subnet-90123456 
+	./launch_cluster/launch.py --ignore_permissions true cloudjhub-test --base_ami ami-12345678 subnet-12345678 subnet-01010101 
  
 
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready. Most of the launch time spend on creating AMI to be used for the users instances. If you have a ready instance you can use then use the option "--custom_worker_ami AMI-ID".
