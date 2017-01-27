@@ -16,13 +16,16 @@ You don't need to follow our resource tag convention since it is for illustratio
 
 You can use the command line, the console or cloudFormation template. We will illustrate the last two.
 
-**CloudFormation**:
+CloudFormation:
+
 Use this basic [CloudFormation template](https://github.com/harvard/cloudJHub/blob/master/Documentation/public_private_subnets.json) to create public and private subnets. <br />
 Note that this is a basic template. It does not tag the resources and does not create a NAT to the private subnet so users' instances will not have internet access. 
 
 
-**Console**:
-From AWS Console -> VPC -> VPC Dashboard -> Start VPC Wizard
+Console:
+
+1. From AWS Console -> VPC -> VPC Dashboard -> Elastic IPs -> Allocate new address <br />
+2. From AWS Console -> VPC -> VPC Dashboard -> Start VPC Wizard -> Select a VPC Configuration -> VPC with Public and Private Subnets - > Then fill up the fields as follows : 
 
 * IP CIDR block:* 192.168.0.0/16
 * VPC name:jupyter_vpc
@@ -32,11 +35,11 @@ From AWS Console -> VPC -> VPC Dashboard -> Start VPC Wizard
 * Private subnet:* 192.168.128.0/17
 * Availability Zone:* us-east-1d
 * Private subnet name: jupyter_worker_sub
-* Elastic IP Allocation ID:* eipalloc-b...
+* Elastic IP Allocation ID:* {Elastic IP created in step one above}
 * Enable DNS hostnames:* : yes
 * Hardware tenancy:* : Default
 
-Write down the vpc id, public subnet id and private subnet id. Let assume: <br />
+Write down the vpc id, public subnet id and the private subnet id. So let us assume: <br />
 
 1. vpc id = vpc-12345678 
 2. private subnet id = subnet-12345678 
@@ -107,28 +110,26 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 3. private subnet id = subnet-12345678 
 4. public subnet id = subnet-01010101 
 5. AMI id = ami-12345678
-
+6. jupyter_key path = ~/Downloads/jupyter_key.pem
 
 
 ### Create the Cluster
-	# Move the key to the GW machine (IP: 54.111.111.111)
-	scp jupyter_key.pem ec2-user@54.111.111.111:/tmp/
+	# Copy the key to the GW machine (IP: 54.111.111.111)
+	scp ~/Downloads/jupyter_key.pem root@54.111.111.111:/root/.ssh/
 
-	# login to the GW and become root
-	ssh ec2-user@54.111.111.111
-	sudo su - 
-
-	# move the key to a .ssh folder in root
-	mv /tmp/jupyter_key.pem .ssh/
-	chmod 600 .ssh/jupyter_key.pem 
+	# login to the GW
+	ssh root@54.111.111.111
 
 	# update the machine
-	yum update -y
+	yum update -y 
 
-	# Install git and clone the repository
-	yum install git -y 
+	# Install git and python pip 
+	yum install git python-pip -y 
+	pip install --upgrade pip
+
+	# clone the repository
 	git clone https://github.com/harvard/cloudJHub.git
- 
+
 	# cd to the repository folder and install the requirements packages
 	cd cloudJHub/
 	pip install -r launch_cluster/requirements.txt
