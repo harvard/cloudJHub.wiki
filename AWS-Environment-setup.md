@@ -152,7 +152,8 @@ This instance will be used to create the jupyterhub cluster. It should have a ro
 	./launch_cluster/launch.py --ignore_permissions true cloudjhub-test ami-12345678 subnet-12345678 subnet-01010101 
  
 
-It might take between 10 to 20 minutes for the code to finish and the cluster to be ready. Most of the launch time spend on creating AMI to be used for the users instances. If you have a ready instance to be used by the manager to launch users notebook instances, then use the option "--custom_worker_ami YOUR-READY-AMI" to reduce the time to create and setup the cluster substantially.
+It might take between 10 to 20 minutes for the code to finish and the cluster to be ready. Most of the launch time spend on creating AMI to be used by by the manager to launch users notebook instances. <br />
+If you have a ready AMI to be used for the users notebooks instance and you want to reduce the launch time substantially, then use the option "--custom_worker_ami YOUR-READY-AMI".
 
  
 **Login to cloudjhub-test manager:** <br />
