@@ -6,11 +6,11 @@
 2. a role with permission to manage EC2 instances and roles.
 3. a public/private key pair.
 
-Below is a full example of how to setup the AWS environment. For illustration,  all resources are tagged using the following convention : <br />
+Below is a full example of how to setup the AWS environment. In this example, all resources created to prepare the AWS environment before launching the script that will create a jupyterhub cluster are tagged with the following convention : <br />
 tag Key : Name <br />
 tag Value : jupyter_{RESOURCENAME} <br />
 <br />
-You don't need to follow our resource tag convention since it is for illustration only.
+You don't need to follow our resources tag convention since it is for illustration only.
 
 ### Create and configure the VPC, Subnets, Internet Gateway and routing tables
 
