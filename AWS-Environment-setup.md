@@ -157,5 +157,5 @@ It might take between 10 to 20 minutes for the code to finish and the cluster to
 
  
 Login to cloudjhub-test manager
-Go to your AWS environment where you deployed the jupyterhub cluster and search for the IP of the manager, an EC2 instance with the tag "JUPYTER_HUB_1c_cloudjhub-test_MANAGER" , get the public IP , say 54.222.222.222, then open the URL http://54.222.222.222 in a browser. The default authentication  is anonymous so login with adminuser and empty password.
+Go to your AWS environment where you deployed the jupyterhub cluster and search for the IP of the manager, an EC2 instance with name tag value of the form "JUPYTER_HUB_{manager zone}_{CLUSTER NAME}_MANAGER", in our case it should be "JUPYTER_HUB_1c_cloudjhub-test_MANAGER" , get the public IP , say 54.222.222.222, then open the URL http://54.222.222.222 in a browser. The default authentication  is anonymous so login with adminuser and empty password.
 
