@@ -1,4 +1,4 @@
-cloudJHub
+# cloudJHub
 
 An implementation of JupyterHub within the Amazon cloud (AWS), with automatic scaling up and down.
 
