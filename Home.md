@@ -174,11 +174,11 @@ Prepare the secure.py file. You will require:
 ### Launch the cluster
 The Github repo that we cloned includes a script that creates the JupyterHub manager machine and all the relevant security groups. This script has a number of required parameters that need to be included on the command line. You can see all the required parameters by typing:
 ```bash
-~/cloudJHub/launch\_cluster/launch.py --help
+~/cloudJHub/launch_cluster/launch.py --help
 ```
 The following command will create a JupyterHub manager on a t2.medium EC2 instance, and any subsequent JupyterHub instances will use t2.small instances:
 ```bash
-    launch_cluster/launch.py --worker_instance_type t2.small --custom_worker_ami ami-f3fa8de5 --manager_instance_type t2.medium --ignore_permissions true jupyter_hub_cluster ami-5dbe974a subnet-fd9bb4b4 subnet-54502979
+    ./launch_cluster/launch.py --worker_instance_type t2.small --custom_worker_ami ami-f3fa8de5 --manager_instance_type t2.medium --ignore_permissions true jupyter_hub_cluster ami-5dbe974a subnet-fd9bb4b4 subnet-54502979
 ```
 
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
