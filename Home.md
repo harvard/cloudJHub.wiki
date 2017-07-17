@@ -160,7 +160,7 @@ Prepare the secure.py file. You will require:
  - VPC ID of the VPC created above 
  - private key path and file name
  - the ARN profile of "jupyter_role" role 
-
+```bash
     cat > launch\_cluster/secure.py << EOF
     AWS_ACCESS_KEY_ID = ""
     AWS_SECRET_KEY = ""
@@ -168,8 +168,8 @@ Prepare the secure.py file. You will require:
     KEY_PATH = "/home/ec2-user/.ssh/%s.pem" % KEY_NAME
     MANAGER_IAM_ROLE = "arn:aws:iam::063463463463:instance-profile/jupyter_role"
     VPC_ID = "vpc-92929292"
-
     EOF
+```
 
 ### Launch the cluster
 The Github repo that we cloned includes a script that creates the JupyterHub manager machine and all the relevant security groups. This script has a number of required parameters that need to be included on the command line. You can see all the required parameters by typing:
