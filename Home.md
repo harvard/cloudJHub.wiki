@@ -161,7 +161,7 @@ Prepare the secure.py file. You will require:
  - private key path and file name
  - the ARN profile of "jupyter_role" role 
 ```bash
-    cat > launch\_cluster/secure.py << EOF
+    cat > launch_cluster/secure.py << EOF
     AWS_ACCESS_KEY_ID = ""
     AWS_SECRET_KEY = ""
     KEY_NAME = "jupyter_key"
@@ -177,8 +177,9 @@ The Github repo that we cloned includes a script that creates the JupyterHub man
 ~/cloudJHub/launch\_cluster/launch.py --help
 ```
 The following command will create a JupyterHub manager on a t2.medium EC2 instance, and any subsequent JupyterHub instances will use t2.small instances:
-
+```bash
     launch_cluster/launch.py --worker_instance_type t2.small --custom_worker_ami ami-f3fa8de5 --manager_instance_type t2.medium --ignore_permissions true jupyter_hub_cluster ami-5dbe974a subnet-fd9bb4b4 subnet-54502979
+```
 
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
 
