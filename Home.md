@@ -150,9 +150,12 @@ Install git and clone the repository
 git clone https://github.com/harvard/cloudJHub.git
 ```
 
-cd to the repo folder and install the requirements packages
+Change directory to the repo folder
 ```bash
 cd cloudJHub/
+```
+Install the requirements packages
+```bash
 sudo pip2 install -r launch_cluster/requirements.txt
 ```
 
