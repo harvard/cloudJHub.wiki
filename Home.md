@@ -177,7 +177,7 @@ EOF
 ### Launch the cluster
 The Github repo that we cloned includes a script that creates the JupyterHub manager machine and all the relevant security groups. This script has a number of required parameters that need to be included on the command line. You can see all the required parameters by typing:
 ```bash
-~/cloudJHub/launch_cluster/launch.py --help
+./launch_cluster/launch.py --help
 ```
 The following command will create a JupyterHub manager on a t2.medium EC2 instance, and any subsequent JupyterHub instances will use t2.small instances:
 ```bash
