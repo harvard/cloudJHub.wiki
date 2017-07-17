@@ -168,6 +168,7 @@ Prepare the secure.py file. You will require:
     KEY_PATH = "/home/ec2-user/.ssh/%s.pem" % KEY_NAME
     MANAGER_IAM_ROLE = "arn:aws:iam::063463463463:instance-profile/jupyter_role"
     VPC_ID = "vpc-92929292"
+
     EOF
 
 ### Launch the cluster
