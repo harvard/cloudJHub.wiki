@@ -1,6 +1,3 @@
-
-*
-
 # Requirements
 1. a VPC with two subnets, at least one of them must have Internet access.
 2. a role with permission to manage EC2 instances and roles.
@@ -105,9 +102,9 @@ This instance will be used to create the JupyterHub cluster. It should have a ro
 
 ## Create the Cluster
 
-####Assumptions####
+#### Assumptions
 
-1. EC2 Gateway instance with jupyter_role and a public IP 54.111.111.111 will be used to create JupyterHub cluster. <br />
+1. EC2 Gateway instance with jupyter_role and a public IP 54.111.111.111 will be used to create JupyterHub cluster
 2. vpc id = vpc-12345678 
 3. private subnet id = subnet-12345678 
 4. public subnet id = subnet-01010101 
@@ -116,33 +113,33 @@ This instance will be used to create the JupyterHub cluster. It should have a ro
 7. account number = 123123123123
 8. Role profile ARN = arn:aws:iam::123123123123:instance-profile/jupyter_role
 
-####Copy the key to the Gateway machine (IP: 54.111.111.111)
+#### Copy the key to the Gateway machine (IP: 54.111.111.111)
 	
     scp ~/Downloads/jupyter_key.pem root@54.111.111.111:/root/.ssh/
 
-####login to the Gateway
+#### Login to the Gateway
 
     ssh root@54.111.111.111
 
-####update the machine
+#### Update the machine
 	
     yum update -y 
 
-####Install the required packages
+#### Install the required packages
 	
     yum install git python-pip gcc python-devel openssl-devel -y 
 	pip install --upgrade pip
 
-####clone the repository and cd to it
+#### Clone the repository and cd to it
 	
     git clone https://github.com/harvard/cloudJHub.git
 	cd cloudJHub/
 
-####install the requirements packages
+#### Install the requirements packages
 	
     pip install -r launch_cluster/requirements.txt
  
-####Prepare the secure.py file. Note the ssh key path and the role profile of "jupyter_role" role we created above
+#### Prepare the secure.py file. Note the ssh key path and the role profile of "jupyter_role" role we created above
 	
     cat > launch_cluster/secure.py << EOF
 	AWS_ACCESS_KEY_ID = ""
@@ -153,7 +150,7 @@ This instance will be used to create the JupyterHub cluster. It should have a ro
 	VPC_ID = "vpc-12345678"
 	EOF
 
-####Launch the cluster
+#### Launch the cluster
 
 For help using the launch script, use:
 
@@ -170,7 +167,7 @@ So for our example implementation:
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready. Most of the launch time spend on creating AMI to be used by by the manager to launch users notebook instances. <br />
 If you have a ready AMI to be used for the users notebooks instance and you want to reduce the launch time substantially, then use the option "--custom_worker_ami YOUR-READY-AMI".
  
-####Login to cloudjhub-test manager:
+#### Login to cloudjhub-test manager:
 In your AWS environment - where you deployed the JupyterHub cluster - and search for the just created cluster manager. The manager instance will have a tag value of the form "JUPYTER_HUB_{manager zone}_{CLUSTER NAME}_MANAGER". In our case, it should be "JUPYTER_HUB_1c_cloudjhub-test_MANAGER". Get the public IP , say 54.222.222.222, and use any of your browser to open the url the URL http://54.222.222.222. <br />
 The default authentication  is anonymous, login with adminuser and empty password.
 
