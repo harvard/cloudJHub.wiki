@@ -1,6 +1,3 @@
-
-***
-
 # Requirements
 1. a VPC with two subnets, at least one of them must have Internet access.
 2. a role with permission to manage EC2 instances and roles.
