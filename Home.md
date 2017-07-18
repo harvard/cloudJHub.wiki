@@ -1,6 +1,6 @@
 # cloudJHub
 
-An implementation of JupyterHub within the Amazon cloud (AWS), with automatic scaling up and down.
+An implementation of JupyterHub in the Amazon AWS cloud, with automatic scale up and down.
 
 # Overview
 
