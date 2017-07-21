@@ -181,12 +181,16 @@ The Github repo that we cloned includes a script that creates the JupyterHub man
 ```
 The following command will create a JupyterHub manager on a t2.medium EC2 instance, and any subsequent JupyterHub instances will use t2.small instances:
 ```bash
-./launch_cluster/launch.py --worker_instance_type t2.small --custom_worker_ami ami-f3fa8de5 --manager_instance_type t2.medium --ignore_permissions true jupyter_hub_cluster ami-5dbe974a subnet-fd9bb4b4 subnet-54502979
+./launch_cluster/launch.py --worker_instance_type t2.small --custom_worker_ami ami-f3fa8de5 --manager_instance_type t2.medium --ignore_permissions true myjupyterhubcluster ami-5dbe974a subnet-fd9bb4b4 subnet-54502979
 ```
 
 It might take between 10 to 20 minutes for the code to finish and the cluster to be ready.
 
 ### Login to the new cluster manager 
-In AWS EC2 dashboard, get the public IP of the manager you just created. The manager EC2 instance will have tag key "Name": and tag Value :"JUPYTER\_HUB\_[AZ]\jupyter\_hub\_cluster\_MANAGER".
+In AWS EC2 dashboard, get the public IP of the manager you just created.
+
+The manager EC2 instance will have tag key "Name": and tag Value :"JUPYTER_HUB_[AZ]_myjupyterhubcluster_MANAGER".
+
 Browse to (or http://{MANAGER IP}
+
 Login as user "adminuser" with an empty password (unless you change the authentication before you launched the script).
